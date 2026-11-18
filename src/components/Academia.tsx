@@ -7,7 +7,7 @@ import RevealImage from './motion/RevealImage'
 import RollText from './motion/RollText'
 import Button, { ArrowSwap } from './ui/Button'
 import SectionLabel from './ui/SectionLabel'
-import { links, repo } from '../data/links'
+import { links, repo, youtubeVideo } from '../data/links'
 import { EASE_OUT_EXPO } from '../lib/motion'
 
 type Link = { label: string; href: string }
@@ -126,7 +126,10 @@ const more: Omit<Project, 'media'>[] = [
     blurb:
       'A web piano for practicing voice leading through chord progressions: a Tone.js keyboard in the browser, with a Flask back end that works out the voicing with the least finger movement.',
     tags: ['JavaScript', 'Tone.js', 'Flask'],
-    links: [],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/ripkenwalker/ChordCandyRepo' },
+      { label: 'Demo', href: youtubeVideo('0frLCgISUSI') },
+    ],
   },
   {
     title: 'Fuzz Pedal Model',
@@ -138,12 +141,34 @@ const more: Omit<Project, 'media'>[] = [
   },
   {
     title: 'Automatic Drum Transcription',
-    kicker: 'Group project',
+    kicker: 'Group project · 2021',
     blurb:
       'Finds drum hits in a loop with spectral-flux onset detection, then labels each one (kick, snare, hi-hat) with a kNN classifier on MFCCs trained on 1,000+ one-shots. I built the classifier and the evaluation on the MDB Drums dataset.',
     tags: ['Python', 'librosa', 'kNN', 'MFCC'],
-    // TODO: year, and GitHub repo / slides links (not public on the GitHub account).
-    links: [],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/mmcmullen7/ACA-Fall2021-FinalProject' },
+      { label: 'Slides', href: 'https://drive.google.com/file/d/1Z8Kgn4kenKj2U5BPjrKzKTCwGVkkC5d9/view?usp=sharing' },
+    ],
+  },
+  // The two Max patches from the old Georgia Tech site's "Past Projects" page.
+  {
+    title: '12 Tone Generator',
+    kicker: 'Max/MSP · 2021',
+    blurb:
+      'A teaching patch for twelve-tone music. Play a row on the on-screen keyboard or generate one at random, and it builds the 12×12 matrix, then plays it back as prime, inversion, retrograde or retrograde inversion, highlighting each cell as it sounds.',
+    tags: ['Max/MSP', 'Music Theory', 'MIDI'],
+    links: [
+      { label: 'Docs', href: 'https://drive.google.com/file/d/1TuNIP5w8fTTbMu8jYJl3Hk_peou4QhwD/view?usp=sharing' },
+      { label: 'Audio', href: 'https://drive.google.com/file/d/1UZbCm-oOIuHu7JIonn74NCFCPZ4kK9yz/view?usp=sharing' },
+    ],
+  },
+  {
+    title: 'EQ Remote',
+    kicker: 'Max/MSP · 2020',
+    blurb:
+      'A live-performance tool for moving between songs: tilting a phone sweeps high-pass and low-pass filters over the mix. TouchOSC sends the accelerometer data to a Max patch, which drives the filters through filtergraph~.',
+    tags: ['Max/MSP', 'TouchOSC', 'Filters'],
+    links: [{ label: 'Demo', href: youtubeVideo('3n-ZVS9f9zI') }],
   },
 ]
 

@@ -60,7 +60,7 @@ The original photos live in `old_resources/website_pics/` (gitignored, about 180
 - Each section keeps its content as const arrays at the top of its component file, e.g. `projects` in Academia; `releases`, `archive` and `tools` in Music; `photos` in Photography; `skillGroups` in About.
 - All external URLs and the email address live in `src/data/links.ts` (`links`, `socials`). Import from there instead of hardcoding URLs.
 - `links.ts` also has `repo(name)` and `youtubeVideo(id)` helpers. Academia's `featured` cards take `media` (`youtube`, or `figure` for an image in `public/projects/`), and `more` lists compact rows. The Music archive's tracks link to YouTube when they have a `youtube` id.
-- Empty values hide UI instead of rendering dead links: `links.cv` (Download CV) and tool links with `href: ''`. What's still missing is marked `TODO`: the CV, the drum-transcription year and links, the Max patch links, and the "Duncan + Yilong" video.
+- Empty values hide UI instead of rendering dead links: `links.cv` (Download CV) and tool links with `href: ''`. What's still missing is marked `TODO`: only the CV.
 - `.media` is unlayered CSS like `.section`, so Tailwind utilities can't override it. Use the `.media-static` / `.figure` classes for non-clickable frames.
 - `MediaEmbed` is a click-to-load facade, so no iframe loads until the user clicks. For YouTube it builds the thumbnail from the video id; SoundCloud takes a full URL.
-- `old_resources/` is gitignored. It holds the source material for the site copy: `aboutme.txt`, the old hobby-site URLs and screenshots.
+- `old_resources/` is gitignored. It holds the source material for the site copy: `aboutme.txt`, the old hobby-site URLs and screenshots, and `gatech-site/` (the text, links and images of the old Georgia Tech portfolio, yilonggatech.weebly.com).

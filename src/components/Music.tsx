@@ -21,7 +21,8 @@ import { FINE_POINTER, useMediaQuery } from '../lib/media'
 import { links, youtubeVideo } from '../data/links'
 import { EASE_OUT_EXPO } from '../lib/motion'
 
-// Featured releases. YouTube ids are from the Tangy1227 channel.
+// Featured releases. YouTube ids are from the Tangy1227 channel, except
+// "Duncan + Yilong", which is on the Georgia Tech School of Music channel.
 const releases = [
   {
     type: 'youtube' as const,
@@ -35,8 +36,13 @@ const releases = [
     title: 'Like This',
     caption: 'A melodic original that builds to a dubstep-leaning drop.',
   },
-  // TODO: "Duncan + Yilong" (GT Rock & Pop Ensemble, on the Georgia Tech School
-  // of Music channel) — add it here once we have the YouTube link.
+  {
+    type: 'youtube' as const,
+    id: 'kfCebCe5KTY',
+    title: 'Duncan + Yilong',
+    caption:
+      "A remote jam from Georgia Tech's Rock & Pop Ensemble, made while classes were virtual. Duncan brought the guitar riff; I wrote the drums and bass, then mixed and mastered what the class added.",
+  },
   {
     type: 'soundcloud' as const,
     id: links.soundcloud,
@@ -92,13 +98,18 @@ const tools = [
     title: 'Max for Live Autotune Plugin',
     blurb:
       "A group-built Ableton Live device on Max's retune~ object that recreates the Auto-Tune effect. I designed the interface: a key and scale selector plus a virtual keyboard for choosing which notes to snap to.",
-    links: [{ label: 'Download patch', href: '' }], // TODO: patch download URL
+    links: [
+      { label: 'Download patch', href: 'https://drive.google.com/file/d/1qqJr31b5-teQ23SfbHPjiAhd2qd4-aow/view?usp=sharing' },
+    ],
   },
   {
     title: 'Generative Drum Machine',
     blurb:
       'A four-voice Max drum machine. Program patterns by hand, or generate them from per-voice probability tables, with envelope controls on every voice.',
-    links: [{ label: 'Learn more', href: '' }], // TODO: demo / write-up URL
+    links: [
+      { label: 'Download patch', href: 'https://drive.google.com/file/d/1KmEWMCYRJhd1Ge90Bu23pznEGTHNok_C/view?usp=sharing' },
+      { label: 'Documentation', href: 'https://drive.google.com/file/d/1eN58-Ae_MxGRswTx39pLevBc_ozu22Sb/view?usp=sharing' },
+    ],
   },
 ]
 
@@ -407,7 +418,7 @@ export default function Music() {
         />
 
         {/* Releases */}
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
           {releases.map((r, i) => (
             <div key={r.title}>
               <RevealImage className="rounded-[10px] overflow-hidden" delay={i * 0.1}>
