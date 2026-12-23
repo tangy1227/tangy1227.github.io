@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import RollText from './motion/RollText'
 import Magnetic from './motion/Magnetic'
@@ -16,11 +16,18 @@ const links = [
   { label: 'Contact', href: '#contact' },
 ]
 
-export default function Nav() {
+/**
+ * `section` is for pages other than the front page: the front-page section the
+ * page belongs to. It stays marked as active, and every link leads back to the
+ * front page ('/#work') instead of scrolling.
+ */
+export default function Nav({ section }: { section?: string }) {
   const lenis = useLenis()
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
-  const [active, setActive] = useState('')
+  const [inView, setInView] = useState('')
+  const active = section ?? inView
+  const to = (href: string) => (section ? `/${href}` : href)
   const [open, setOpen] = useState(false)
   const lastY = useRef(0)
   const { scrollY } = useScroll()
@@ -32,7 +39,7 @@ export default function Nav() {
     const dy = y - lastY.current
     if (y > 200 && dy > 4) setHidden(true)
     else if (dy < -4 || y <= 200) setHidden(false)
-    if (y < 120) setActive('')
+    if (y < 120) setInView('')
     lastY.current = y
   })
 
@@ -41,7 +48,7 @@ export default function Nav() {
     const observer = new IntersectionObserver(
       entries => {
         entries.forEach(e => {
-          if (e.isIntersecting) setActive(`#${e.target.id}`)
+          if (e.isIntersecting) setInView(`#${e.target.id}`)
         })
       },
       { rootMargin: '-45% 0px -45% 0px' }
@@ -78,8 +85,10 @@ export default function Nav() {
     return () => lenis.start()
   }, [lenis, open])
 
-  const goTo = (href: string) => {
+  const goTo = (e: MouseEvent, href: string) => {
     setOpen(false)
+    if (section) return // a normal link to the front page
+    e.preventDefault()
     lenis?.start()
     lenis?.scrollTo(href, { duration: 1.4, easing: t => 1 - Math.pow(1 - t, 4) })
   }
@@ -104,9 +113,9 @@ export default function Nav() {
         >
           {/* Name */}
           <a
-            href="#top"
+            href={to('#top')}
             className="group font-display font-bold uppercase tracking-tight text-lg text-current"
-            onClick={open ? e => { e.preventDefault(); goTo('#top') } : undefined}
+            onClick={open ? e => goTo(e, '#top') : undefined}
           >
             <RollText text="Yilong Tang" />
           </a>
@@ -119,7 +128,7 @@ export default function Nav() {
                 return (
                   <a
                     key={link.href}
-                    href={link.href}
+                    href={to(link.href)}
                     className={`group relative py-1 font-display text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-500 ${
                       isActive ? 'text-ink' : 'text-ink/65 hover:text-ink'
                     }`}
@@ -137,7 +146,7 @@ export default function Nav() {
               })}
               <Magnetic strength={0.35}>
                 <a
-                  href="#contact"
+                  href={to('#contact')}
                   className="group inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.12em] px-4 py-2 border border-ink rounded-full transition-colors duration-500 ease-[cubic-bezier(.19,1,.22,1)] hover:bg-ink hover:text-bg"
                 >
                   <RollText text="Contact" />
@@ -180,8 +189,8 @@ export default function Nav() {
               {links.map((link, i) => (
                 <motion.a
                   key={link.href}
-                  href={link.href}
-                  onClick={e => { e.preventDefault(); goTo(link.href) }}
+                  href={to(link.href)}
+                  onClick={e => goTo(e, link.href)}
                   className="group flex items-baseline gap-4 py-2 display text-[clamp(1.6rem,min(11vw,7.5svh),2.6rem)] leading-none"
                   initial={{ y: 48, opacity: 0 }}
                   animate={{ y: 0, opacity: 1, transition: { delay: 0.18 + i * 0.06, duration: 0.8, ease: EASE_OUT_EXPO } }}

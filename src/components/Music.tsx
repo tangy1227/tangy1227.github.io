@@ -19,6 +19,7 @@ import SectionLabel from './ui/SectionLabel'
 import { useLenis } from '../lib/lenis'
 import { FINE_POINTER, useMediaQuery } from '../lib/media'
 import { links, youtubeVideo } from '../data/links'
+import { maxTools } from '../data/musicSoftware'
 import { EASE_OUT_EXPO } from '../lib/motion'
 
 // Featured releases. YouTube ids are from the Tangy1227 channel, except
@@ -89,27 +90,6 @@ const archive: { year: string; tracks: Track[]; note?: string }[] = [
     year: '2020',
     tracks: [{ title: 'Night Flowers', youtube: 'Y20nS71Qcmw' }],
     note: 'Chill fusion with Chinese instruments — guzheng, dizi, pipa.',
-  },
-]
-
-// Links with an empty href are hidden until filled in.
-const tools = [
-  {
-    title: 'Max for Live Autotune Plugin',
-    blurb:
-      "A group-built Ableton Live device on Max's retune~ object that recreates the Auto-Tune effect. I designed the interface: a key and scale selector plus a virtual keyboard for choosing which notes to snap to.",
-    links: [
-      { label: 'Download patch', href: 'https://drive.google.com/file/d/1qqJr31b5-teQ23SfbHPjiAhd2qd4-aow/view?usp=sharing' },
-    ],
-  },
-  {
-    title: 'Generative Drum Machine',
-    blurb:
-      'A four-voice Max drum machine. Program patterns by hand, or generate them from per-voice probability tables, with envelope controls on every voice.',
-    links: [
-      { label: 'Download patch', href: 'https://drive.google.com/file/d/1KmEWMCYRJhd1Ge90Bu23pznEGTHNok_C/view?usp=sharing' },
-      { label: 'Documentation', href: 'https://drive.google.com/file/d/1eN58-Ae_MxGRswTx39pLevBc_ozu22Sb/view?usp=sharing' },
-    ],
   },
 ]
 
@@ -446,7 +426,7 @@ export default function Music() {
           <RevealChars text="Production tools — Max/MSP" />
         </p>
         <div ref={toolsRef} className="grid md:grid-cols-2 gap-5">
-          {tools.map((t, i) => (
+          {maxTools.map((t, i) => (
             <motion.div
               key={t.title}
               initial={{ opacity: 0, y: 28 }}
@@ -465,6 +445,9 @@ export default function Music() {
               )}
             </motion.div>
           ))}
+        </div>
+        <div className="mt-8">
+          <Button href="/music-software/">More music software</Button>
         </div>
       </div>
     </section>

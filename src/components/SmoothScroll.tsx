@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { setLenisInstance } from '../lib/lenis'
+import { arrivedMidPage, landOnArrival } from '../lib/arrival'
 
 // How far the page eases toward each scroll target per frame (0–1). Higher is
 // more direct. A trackpad already glides on its own, so heavy smoothing on top
@@ -25,9 +26,27 @@ function isTrackpad(e: LegacyWheel) {
 // useInView keep working untouched.
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
-    // Always start at the top so the intro + hero reveal are seen on reload.
+    // Start at the top so the intro + hero reveal are seen on reload, unless
+    // the visit starts at a section or returns with Back (see lib/arrival).
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
-    window.scrollTo(0, 0)
+    landOnArrival()
+    // Web fonts change the height of what's above that spot, so settle once
+    // more when they're in, unless the visitor has already moved on.
+    let settled = !arrivedMidPage
+    const input = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
+    const settle = () => {
+      settled = true
+      input.forEach(type => window.removeEventListener(type, settle))
+    }
+    if (arrivedMidPage) {
+      input.forEach(type => window.addEventListener(type, settle, { passive: true }))
+      document.fonts.ready.then(() =>
+        requestAnimationFrame(() => {
+          if (!settled) landOnArrival()
+          settle()
+        }),
+      )
+    }
 
     const lenis: Lenis = new Lenis({
       lerp: WHEEL_LERP,
@@ -45,6 +64,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     })
     setLenisInstance(lenis)
     return () => {
+      settle()
       lenis.destroy()
       setLenisInstance(null)
     }

@@ -29,8 +29,8 @@ function TextLink({ href, label }: ProjectLink) {
   )
 }
 
-/** Compact hairline rows: title on the left, blurb and tags, then links. Used by Work and Academia. */
-export default function ProjectList({ items }: { items: ProjectRow[] }) {
+/** Compact hairline rows: title on the left, blurb and tags, then links. Used by Work, Academia and /music-software/. */
+export default function ProjectList({ items, heading: Heading = 'h3' }: { items: ProjectRow[]; heading?: 'h2' | 'h3' }) {
   const ref = useRef<HTMLUListElement>(null)
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
 
@@ -46,7 +46,7 @@ export default function ProjectList({ items }: { items: ProjectRow[] }) {
         >
           <div className="md:col-span-4">
             <p className="text-xs font-display font-semibold uppercase tracking-[0.18em] text-faint mb-1.5">{p.kicker}</p>
-            <h3 className="font-display font-semibold text-lg md:text-xl">{p.title}</h3>
+            <Heading className="font-display font-semibold text-lg md:text-xl">{p.title}</Heading>
           </div>
           <div className={p.links?.length ? 'md:col-span-6' : 'md:col-span-8'}>
             <p className="text-muted leading-relaxed">{p.blurb}</p>
