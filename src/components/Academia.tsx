@@ -7,24 +7,16 @@ import RevealImage from './motion/RevealImage'
 import RollText from './motion/RollText'
 import Button, { ArrowSwap } from './ui/Button'
 import SectionLabel from './ui/SectionLabel'
+import ProjectList, { type ProjectRow } from './ui/ProjectList'
 import { links, repo } from '../data/links'
 import { EASE_OUT_EXPO } from '../lib/motion'
 
-type Link = { label: string; href: string }
 type Media =
   | { type: 'youtube'; id: string }
   /** A diagram or screenshot in public/projects/. `contain` sits it on a white panel. */
   | { type: 'figure'; src: string; alt: string; fit?: 'contain' | 'cover' }
 
-type Project = {
-  title: string
-  /** Small line above the title: the kind of work. */
-  kicker: string
-  blurb: string
-  tags: string[]
-  media: Media
-  links: Link[]
-}
+type Project = Required<ProjectRow> & { media: Media }
 
 // Big cards, media alternating sides, newest first. Images: public/projects/.
 const featured: Project[] = [
@@ -81,7 +73,7 @@ const featured: Project[] = [
 ]
 
 // Compact rows under the featured cards, newest first.
-const more: Omit<Project, 'media'>[] = [
+const more: ProjectRow[] = [
   {
     title: 'Zero-Shot Voice Conversion',
     kicker: 'Research · 2023–24',
@@ -112,52 +104,9 @@ const more: Omit<Project, 'media'>[] = [
     tags: ['NCF', 'Wide & Deep', 'AutoSVD++', 'Yelp'],
     links: [],
   },
-  {
-    title: 'Escape',
-    kicker: 'Game · 2023',
-    blurb:
-      'A survival-horror game in Unity and C#, with monsters that patrol and chase the player and ambience and audio cues built into the gameplay. Shown at a school arcade event, where playtesters gave it positive feedback.',
-    tags: ['Unity', 'C#', 'Game Audio'],
-    links: [],
-  },
-  {
-    title: 'Chord Candy',
-    kicker: 'Web app · 2021–22',
-    blurb:
-      'A web piano for practicing voice leading through chord progressions: a Tone.js keyboard in the browser, with a Flask back end that works out the voicing with the least finger movement.',
-    tags: ['JavaScript', 'Tone.js', 'Flask'],
-    links: [],
-  },
-  {
-    title: 'Fuzz Pedal Model',
-    kicker: 'DSP · 2022',
-    blurb:
-      "A MATLAB recreation of Z Squared DSP's Vector Drive fuzz chain, with seven controls: gain, fuzz frequency and shape, a three-band EQ, and volume.",
-    tags: ['MATLAB', 'Distortion', 'EQ'],
-    links: [{ label: 'GitHub', href: repo('Fuzz-Pedal-Modelling') }],
-  },
-  {
-    title: 'Automatic Drum Transcription',
-    kicker: 'Group project',
-    blurb:
-      'Finds drum hits in a loop with spectral-flux onset detection, then labels each one (kick, snare, hi-hat) with a kNN classifier on MFCCs trained on 1,000+ one-shots. I built the classifier and the evaluation on the MDB Drums dataset.',
-    tags: ['Python', 'librosa', 'kNN', 'MFCC'],
-    // TODO: year, and GitHub repo / slides links (not public on the GitHub account).
-    links: [],
-  },
 ]
 
-type Entry = { title: string; sub: string; when: string; detail?: string }
-
-const experience: Entry[] = [
-  {
-    title: 'AI Engineer · Satelytics',
-    sub: 'Perrysburg, OH',
-    when: 'Jul 2024 – present',
-    detail:
-      "Turning the R&D team's machine-learning models into production-ready code, automating scalable data processing and deployment.",
-  },
-]
+type Entry = { title: string; sub: string; when: string }
 
 const education: Entry[] = [
   {
@@ -184,20 +133,6 @@ function ProjectMedia({ media, title }: { media: Media; title: string }) {
         className={`absolute inset-0 m-auto ${contain ? 'h-[92%] w-[94%] object-contain' : 'h-full w-full object-cover object-left-top'}`}
       />
     </div>
-  )
-}
-
-function TextLink({ href, label }: Link) {
-  const external = href.startsWith('http')
-  return (
-    <a
-      href={href}
-      {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-      className="group inline-flex items-center gap-2 font-display font-semibold text-xs uppercase tracking-wider"
-    >
-      <RollText text={label} />
-      <ArrowSwap up />
-    </a>
   )
 }
 
@@ -265,51 +200,7 @@ function ProjectCard({ p, flip }: { p: Project; flip: boolean }) {
   )
 }
 
-function MoreProjects() {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
-
-  return (
-    <div ref={ref} className="mt-20 md:mt-24">
-      <p className="eyebrow mb-6">
-        <RevealChars text="More projects" />
-      </p>
-      <ul className="border-t border-line-strong">
-        {more.map((p, i) => (
-          <motion.li
-            key={p.title}
-            initial={{ opacity: 0, y: 16 }}
-            animate={inView ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: i * 0.08 }}
-            className="grid md:grid-cols-12 gap-3 md:gap-6 py-7 border-b border-line-strong last:border-b-0"
-          >
-            <div className="md:col-span-4">
-              <p className="text-xs font-display font-semibold uppercase tracking-[0.18em] text-faint mb-1.5">{p.kicker}</p>
-              <h3 className="font-display font-semibold text-lg md:text-xl">{p.title}</h3>
-            </div>
-            <div className={p.links.length ? 'md:col-span-6' : 'md:col-span-8'}>
-              <p className="text-muted leading-relaxed">{p.blurb}</p>
-              <div className="flex flex-wrap gap-2 mt-3">
-                {p.tags.map(t => (
-                  <span key={t} className="tag">{t}</span>
-                ))}
-              </div>
-            </div>
-            {p.links.length > 0 && (
-              <div className="md:col-span-2 flex md:flex-col md:items-end gap-x-6 gap-y-3 pt-1">
-                {p.links.map(l => (
-                  <TextLink key={l.label} {...l} />
-                ))}
-              </div>
-            )}
-          </motion.li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
-/** Label on the left, dated entries on the right (Experience, Education). */
+/** Label on the left, dated entries on the right. */
 function EntryBlock({ label, entries, className = '' }: { label: string; entries: Entry[]; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
@@ -333,7 +224,6 @@ function EntryBlock({ label, entries, className = '' }: { label: string; entries
               <p className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-faint tabular-nums">{e.when}</p>
             </div>
             <p className="text-muted">{e.sub}</p>
-            {e.detail && <p className="text-muted leading-relaxed mt-2 max-w-2xl">{e.detail}</p>}
           </div>
         ))}
       </div>
@@ -345,7 +235,7 @@ export default function Academia() {
   return (
     <section id="academia" className="section section-alt px-6 md:px-10 py-24 md:py-32 border-t border-line">
       <div className="max-w-7xl mx-auto w-full">
-        <SectionLabel n={2} text="Academia" className="mb-6" />
+        <SectionLabel n={3} text="Academia" className="mb-6" />
 
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-14">
           <RevealLines
@@ -372,10 +262,14 @@ export default function Academia() {
           ))}
         </div>
 
-        <MoreProjects />
+        <div className="mt-20 md:mt-24">
+          <p className="eyebrow mb-6">
+            <RevealChars text="More projects" />
+          </p>
+          <ProjectList items={more} />
+        </div>
 
-        <EntryBlock label="Experience" entries={experience} className="mt-20" />
-        <EntryBlock label="Education" entries={education} className="mt-14" />
+        <EntryBlock label="Education" entries={education} className="mt-20" />
       </div>
     </section>
   )

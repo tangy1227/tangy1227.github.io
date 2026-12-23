@@ -19,9 +19,11 @@ import SectionLabel from './ui/SectionLabel'
 import { useLenis } from '../lib/lenis'
 import { FINE_POINTER, useMediaQuery } from '../lib/media'
 import { links, youtubeVideo } from '../data/links'
+import { maxTools } from '../data/musicSoftware'
 import { EASE_OUT_EXPO } from '../lib/motion'
 
-// Featured releases. YouTube ids are from the Tangy1227 channel.
+// Featured releases. YouTube ids are from the Tangy1227 channel, except
+// "Duncan + Yilong", which is on the Georgia Tech School of Music channel.
 const releases = [
   {
     type: 'youtube' as const,
@@ -35,8 +37,13 @@ const releases = [
     title: 'Like This',
     caption: 'A melodic original that builds to a dubstep-leaning drop.',
   },
-  // TODO: "Duncan + Yilong" (GT Rock & Pop Ensemble, on the Georgia Tech School
-  // of Music channel) — add it here once we have the YouTube link.
+  {
+    type: 'youtube' as const,
+    id: 'kfCebCe5KTY',
+    title: 'Duncan + Yilong',
+    caption:
+      "A remote jam from Georgia Tech's Rock & Pop Ensemble, made while classes were virtual. Duncan brought the guitar riff; I wrote the drums and bass, then mixed and mastered what the class added.",
+  },
   {
     type: 'soundcloud' as const,
     id: links.soundcloud,
@@ -83,22 +90,6 @@ const archive: { year: string; tracks: Track[]; note?: string }[] = [
     year: '2020',
     tracks: [{ title: 'Night Flowers', youtube: 'Y20nS71Qcmw' }],
     note: 'Chill fusion with Chinese instruments — guzheng, dizi, pipa.',
-  },
-]
-
-// Links with an empty href are hidden until filled in.
-const tools = [
-  {
-    title: 'Max for Live Autotune Plugin',
-    blurb:
-      "A group-built Ableton Live device on Max's retune~ object that recreates the Auto-Tune effect. I designed the interface: a key and scale selector plus a virtual keyboard for choosing which notes to snap to.",
-    links: [{ label: 'Download patch', href: '' }], // TODO: patch download URL
-  },
-  {
-    title: 'Generative Drum Machine',
-    blurb:
-      'A four-voice Max drum machine. Program patterns by hand, or generate them from per-voice probability tables, with envelope controls on every voice.',
-    links: [{ label: 'Learn more', href: '' }], // TODO: demo / write-up URL
   },
 ]
 
@@ -399,7 +390,7 @@ export default function Music() {
   return (
     <section id="music" ref={ref} className="section py-24 md:py-32 border-t border-line">
       <div className="max-w-7xl mx-auto w-full px-6 md:px-10">
-        <SectionLabel n={3} text="Music — a hobby" className="mb-6" />
+        <SectionLabel n={4} text="Music — a hobby" className="mb-6" />
 
         <RevealLines
           className="display section-title mb-14"
@@ -407,7 +398,7 @@ export default function Music() {
         />
 
         {/* Releases */}
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
           {releases.map((r, i) => (
             <div key={r.title}>
               <RevealImage className="rounded-[10px] overflow-hidden" delay={i * 0.1}>
@@ -435,7 +426,7 @@ export default function Music() {
           <RevealChars text="Production tools — Max/MSP" />
         </p>
         <div ref={toolsRef} className="grid md:grid-cols-2 gap-5">
-          {tools.map((t, i) => (
+          {maxTools.map((t, i) => (
             <motion.div
               key={t.title}
               initial={{ opacity: 0, y: 28 }}
@@ -454,6 +445,9 @@ export default function Music() {
               )}
             </motion.div>
           ))}
+        </div>
+        <div className="mt-8">
+          <Button href="/music-software/">More music software</Button>
         </div>
       </div>
     </section>

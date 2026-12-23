@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { EASE_IN_OUT, EASE_OUT_EXPO } from '../lib/motion'
 import { useLenis } from '../lib/lenis'
+import { arrivedMidPage } from '../lib/arrival'
 
 const HOLD_MS = 950
 const EXIT_MS = 900
@@ -9,15 +10,17 @@ const EXIT_MS = 900
 /**
  * Page-load curtain. A dark plate holds for a beat while an accent rule
  * draws across, then the plate slides up to unveil the hero. `onDone` fires
- * as the curtain starts lifting so the hero reveal overlaps the exit.
+ * as the curtain starts lifting so the hero reveal overlaps the exit. Skipped
+ * when the visit starts partway down the page (see lib/arrival).
  */
 export default function Intro({ onDone }: { onDone: () => void }) {
   const reduce = useReducedMotion()
+  const skip = reduce || arrivedMidPage
   const lenis = useLenis()
-  const [phase, setPhase] = useState<'hold' | 'exit' | 'done'>(reduce ? 'done' : 'hold')
+  const [phase, setPhase] = useState<'hold' | 'exit' | 'done'>(skip ? 'done' : 'hold')
 
   useEffect(() => {
-    if (reduce) {
+    if (skip) {
       onDone()
       return
     }
@@ -31,7 +34,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       window.clearTimeout(t2)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduce])
+  }, [skip])
 
   // Freeze scrolling while the curtain is up.
   useEffect(() => {
@@ -67,7 +70,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.25 }}
           >
-            Academia · Music · Photography
+            Satellites · Music · Photography
           </motion.span>
         </div>
         <motion.div
