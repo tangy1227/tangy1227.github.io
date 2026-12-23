@@ -6,19 +6,21 @@ import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Marquee from './components/Marquee'
 import About from './components/About'
+import Work from './components/Work'
 import Academia from './components/Academia'
 import Music from './components/Music'
 import Photography from './components/Photography'
 import Contact from './components/Contact'
 
 const ticker = [
-  'Music Technology',
-  'Signal Processing',
-  'Machine Learning',
   'AI Engineering',
+  'Computer Vision',
+  'Geospatial AI',
+  'MLOps',
+  'Signal Processing',
+  'Music Technology',
   'Production',
   'Photography',
-  'Georgia Tech',
 ]
 
 export default function App() {
@@ -36,6 +38,7 @@ export default function App() {
           <Marquee items={ticker} />
         </div>
         <About />
+        <Work />
         <Academia />
         <Music />
         <Photography />

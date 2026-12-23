@@ -18,7 +18,7 @@ export default function Photography() {
   return (
     <section id="photography" className="section section-alt px-6 md:px-10 py-24 md:py-32 border-t border-line">
       <div className="max-w-7xl mx-auto w-full">
-        <SectionLabel n={4} text="Photography — a hobby" className="mb-6" />
+        <SectionLabel n={5} text="Photography — a hobby" className="mb-6" />
 
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
           <RevealLines

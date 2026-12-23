@@ -9,6 +9,7 @@ import { EASE_OUT_EXPO } from '../lib/motion'
 
 const links = [
   { label: 'About', href: '#about' },
+  { label: 'Work', href: '#work' },
   { label: 'Academia', href: '#academia' },
   { label: 'Music', href: '#music' },
   { label: 'Photography', href: '#photography' },
@@ -49,12 +50,12 @@ export default function Nav() {
     return () => observer.disconnect()
   }, [])
 
-  // The menu only exists below md. Close it when the screen grows past that
+  // The menu only exists below lg (six links don't fit a portrait tablet). Close it when the screen grows past that
   // (tablet rotated, window resized); otherwise it stays "open" while hidden
   // and keeps the page locked. Esc closes it too.
   useEffect(() => {
     if (!open) return
-    const desktop = window.matchMedia('(min-width: 768px)')
+    const desktop = window.matchMedia('(min-width: 1024px)')
     const close = () => {
       if (desktop.matches) setOpen(false)
     }
@@ -112,7 +113,7 @@ export default function Nav() {
 
           <div className="flex items-center gap-2 md:gap-4">
             {/* Desktop links */}
-            <div className="hidden md:flex items-center gap-5 lg:gap-8">
+            <div className="hidden lg:flex items-center gap-8">
               {links.slice(0, -1).map(link => {
                 const isActive = active === link.href
                 return (
@@ -151,7 +152,7 @@ export default function Nav() {
               aria-label="Toggle menu"
               aria-expanded={open}
               onClick={() => setOpen(o => !o)}
-              className="md:hidden -mr-2.5 flex size-11 flex-col items-center justify-center gap-1.5 text-current"
+              className="lg:hidden -mr-2.5 flex size-11 flex-col items-center justify-center gap-1.5 text-current"
             >
               <span className={`ham-bar ${open ? 'translate-y-2 rotate-45' : ''}`} />
               <span className={`ham-bar ${open ? 'opacity-0' : ''}`} />
@@ -169,7 +170,7 @@ export default function Nav() {
           <motion.div
             key="menu"
             data-lenis-prevent
-            className="fixed inset-0 z-40 md:hidden flex flex-col overflow-y-auto overscroll-contain bg-[#0a0a0a] text-[#fafaf8] px-6 pb-10 pt-24"
+            className="fixed inset-0 z-40 lg:hidden flex flex-col overflow-y-auto overscroll-contain bg-[#0a0a0a] text-[#fafaf8] px-6 pb-10 pt-24"
             initial={{ clipPath: 'ellipse(160% 0% at 50% 0%)' }}
             animate={{ clipPath: 'ellipse(160% 130% at 50% 0%)' }}
             exit={{ clipPath: 'ellipse(160% 0% at 50% 0%)' }}

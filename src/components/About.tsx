@@ -10,20 +10,20 @@ import { photoSrc, photoSrcSet, portrait } from '../data/photos'
 
 const skillGroups = [
   { label: 'Code', items: ['Python', 'Rust', 'C#', 'MATLAB', 'JavaScript', 'HTML/CSS', 'SQL', 'R', 'Java'] },
-  { label: 'ML & Data', items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'NumPy', 'SciPy', 'pandas', 'Matplotlib', 'librosa', 'D3.js'] },
+  { label: 'ML & Data', items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'NumPy', 'SciPy', 'pandas', 'Matplotlib', 'GDAL', 'librosa', 'D3.js'] },
   { label: 'Cloud', items: ['AWS', 'GCP', 'Docker', 'Hadoop'] },
   { label: 'Audio & Tools', items: ['Max/MSP', 'Ableton Live', 'Logic Pro X', 'REAPER', 'Unity', 'After Effects', 'Photoshop'] },
   { label: 'Speaks', items: ['English', 'Mandarin'] },
 ]
 
 const intro: Token[] = [
-  { text: 'AI engineer at ' },
+  { text: "I'm an AI engineer at " },
   { text: 'Satelytics,', strong: true },
-  { text: ' with a B.S. and M.S. in Music Technology from ' },
+  { text: ' turning research into scalable, production-ready AI. My path here started with music: piano since four, producing since high school, then a B.S. and M.S. in Music Technology at ' },
   { text: 'Georgia Tech.', strong: true },
-  { text: ' Piano since four, producing since high school. My research centered on ' },
-  { text: 'music & speech', strong: true },
-  { text: ' through signal processing and machine learning.' },
+  { text: ' I combine deep expertise in ' },
+  { text: 'machine learning and signal processing', strong: true },
+  { text: ' with a creative eye for the end product.' },
 ]
 
 export default function About() {

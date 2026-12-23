@@ -67,7 +67,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.25 }}
           >
-            Academia · Music · Photography
+            Satellites · Music · Photography
           </motion.span>
         </div>
         <motion.div

@@ -17,7 +17,7 @@ export default function Contact() {
   return (
     <section id="contact" ref={ref} className="section px-6 md:px-10 pt-24 md:pt-32 pb-10 border-t border-line">
       <div className="max-w-7xl mx-auto w-full">
-        <SectionLabel n={5} text="Contact" className="mb-8" />
+        <SectionLabel n={6} text="Contact" className="mb-8" />
 
         <RevealLines
           className="display text-[clamp(2.5rem,9vw,7rem)] mb-10"
@@ -66,7 +66,7 @@ export default function Contact() {
         {/* Footer line */}
         <div className="mt-20 flex flex-col md:flex-row justify-between gap-3 text-xs text-faint font-display uppercase tracking-wider">
           <span>© {new Date().getFullYear()} Yilong Tang</span>
-          <span>Academia · Music · Photography</span>
+          <span>Satellites · Music · Photography</span>
         </div>
       </div>
     </section>

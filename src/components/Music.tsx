@@ -410,7 +410,7 @@ export default function Music() {
   return (
     <section id="music" ref={ref} className="section py-24 md:py-32 border-t border-line">
       <div className="max-w-7xl mx-auto w-full px-6 md:px-10">
-        <SectionLabel n={3} text="Music — a hobby" className="mb-6" />
+        <SectionLabel n={4} text="Music — a hobby" className="mb-6" />
 
         <RevealLines
           className="display section-title mb-14"

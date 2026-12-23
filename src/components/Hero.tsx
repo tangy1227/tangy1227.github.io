@@ -74,7 +74,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             delay={0.25}
             className="display hero-title mb-5 md:mb-7"
             lines={[
-              'Academia.',
+              'Satellites.',
               'Music.',
               { content: 'Photography.', className: 'accent', bar: 'var(--ink)' },
             ]}
@@ -86,7 +86,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             transition={{ duration: 0.9, ease: EASE_OUT_EXPO, delay: 0.8 }}
             className="hero-sub text-muted text-lg md:text-2xl font-light max-w-2xl leading-snug mb-7 md:mb-9"
           >
-            AI engineer with a music technology background. Producer and photographer on the side.
+            I build production-ready computer vision and geospatial AI at scale. Producer and photographer on the side.
           </motion.p>
 
           <motion.div
@@ -95,7 +95,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             transition={{ duration: 0.9, ease: EASE_OUT_EXPO, delay: 0.95 }}
             className="flex flex-wrap gap-3"
           >
-            <Button href="#academia" magnetic>View work</Button>
+            <Button href="#work" magnetic>View work</Button>
             <Button href="#contact" variant="outline" magnetic>Get in touch</Button>
           </motion.div>
         </div>
